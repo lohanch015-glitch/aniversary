@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary — Zunair &amp; Zunaira</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0708;
+    --near-black:#120c0e;
+    --burgundy:#4a0e1a;
+    --burgundy-deep:#2a060d;
+    --red:#7a1420;
+    --rose-gold:#c98b93;
+    --gold:#d9b26a;
+    --gold-soft:#e9d3a3;
+    --cream:#f3e9db;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  html,body{
+    background:var(--black);
+    font-family:'Poppins', sans-serif;
+    color:var(--cream);
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    display:flex;
+    justify-content:center;
+  }
+
+  .frame{
+    position:relative;
+    width:min(430px, 100vw);
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(74,14,26,0.55), transparent 55%),
+      radial-gradient(ellipse at 85% 85%, rgba(122,20,32,0.4), transparent 55%),
+      var(--black);
+    scrollbar-width:none;
+  }
+  .frame::-webkit-scrollbar{ display:none; }
+
+  section{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 32px;
+    overflow:hidden;
+  }
+
+  /* ---------- floral corners ---------- */
+  .floral{
+    position:absolute;
+    z-index:2;
+    opacity:0.75;
+    pointer-events:none;
+  }
+  .floral.tl{ top:14px; left:14px; }
+  .floral.tr{ top:14px; right:14px; transform:scaleX(-1); }
+  .floral.bl{ bottom:14px; left:14px; transform:scaleY(-1); }
+  .floral.br{ bottom:14px; right:14px; transform:scale(-1,-1); }
+
+  /* ---------- ambient hearts + sparkles ---------- */
+  .fx-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+  .heart{
+    position:absolute;
+    opacity:0;
+    filter:drop-shadow(0 0 6px rgba(217,178,106,0.55));
+    animation:floatIn 12s ease-in-out infinite;
+  }
+  .heart svg{ width:100%; height:100%; display:block; }
+  @keyframes floatIn{
+    0%{ opacity:0; transform:translateY(30px) scale(0.8); }
+    12%{ opacity:0.5; }
+    50%{ opacity:0.65; transform:translateY(-18px) scale(1); }
+    88%{ opacity:0.4; }
+    100%{ opacity:0; transform:translateY(-40px) scale(0.85); }
+  }
+  .sparkle{
+    position:absolute;
+    width:5px; height:5px;
+    background:var(--gold-soft);
+    border-radius:50%;
+    opacity:0;
+    animation:sparkle 2.8s ease-in-out infinite;
+    box-shadow:0 0 10px 2px rgba(233,211,163,0.8);
+  }
+  @keyframes sparkle{
+    0%{ opacity:0; transform:scale(0.3); }
+    45%{ opacity:1; transform:scale(1); }
+    100%{ opacity:0; transform:scale(0.3); }
+  }
+
+  .glow{
+    position:absolute;
+    width:260px; height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(201,139,147,0.28), transparent 70%);
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    z-index:1;
+    animation:pulse 5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.45; transform:translate(-50%,-50%) scale(0.9); }
+    50%{ opacity:0.9; transform:translate(-50%,-50%) scale(1.15); }
+  }
+
+  /* ---------- reveal-on-scroll content ---------- */
+  .content{
+    position:relative;
+    z-index:3;
+    max-width:340px;
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(26px) scale(0.97);
+    transition:opacity 1s cubic-bezier(.2,.7,.3,1), transform 1s cubic-bezier(.2,.7,.3,1);
+  }
+  section.in-view .reveal{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  .reveal:nth-child(1){ transition-delay:.05s; }
+  .reveal:nth-child(2){ transition-delay:.2s; }
+  .reveal:nth-child(3){ transition-delay:.35s; }
+  .reveal:nth-child(4){ transition-delay:.5s; }
+  .reveal:nth-child(5){ transition-delay:.65s; }
+  .reveal:nth-child(6){ transition-delay:.8s; }
+
+  .sparkle-line{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:14px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+
+  h1.title{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(26px, 7vw, 34px);
+    line-height:1.2;
+    color:var(--cream);
+    margin-bottom:8px;
+  }
+
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--rose-gold);
+    margin-bottom:22px;
+  }
+
+  .names{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(24px, 6.5vw, 30px);
+    color:var(--gold-soft);
+    margin-bottom:22px;
+    letter-spacing:0.02em;
+  }
+
+  .divider{
+    width:60px;
+    height:1.5px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin:0 auto 22px;
+  }
+
+  .quote{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--rose-gold);
+    line-height:1.6;
+  }
+
+  .msg{
+    font-weight:300;
+    font-size:15px;
+    line-height:1.9;
+    color:#e7d9ce;
+  }
+  .msg + .msg{ margin-top:14px; }
+  .msg strong{ font-weight:500; color:var(--gold-soft); }
+
+  /* ---------- page 3 details ---------- */
+  .detail-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:left;
+    padding:14px 18px;
+    margin-bottom:14px;
+    border:1px solid rgba(217,178,106,0.28);
+    border-radius:14px;
+    background:linear-gradient(135deg, rgba(74,14,26,0.35), rgba(10,7,8,0.2));
+  }
+  .detail-icon{
+    font-size:22px;
+    flex-shrink:0;
+  }
+  .detail-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:12.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:2px;
+  }
+  .detail-value{
+    font-weight:400;
+    font-size:15px;
+    color:var(--cream);
+  }
+
+  /* ---------- page 4 dua box ---------- */
+  .dua-box{
+    padding:22px 22px;
+    border:1px solid rgba(217,178,106,0.3);
+    border-radius:16px;
+    background:radial-gradient(ellipse at top, rgba(122,20,32,0.35), rgba(10,7,8,0.25));
+  }
+  .dua-heart{
+    font-size:26px;
+    margin-bottom:14px;
+    filter:drop-shadow(0 0 8px rgba(217,178,106,0.6));
+  }
+
+  /* ---------- page 5 signature ---------- */
+  .signoff{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:19px;
+    color:var(--gold-soft);
+    margin-top:20px;
+  }
+  .final-quote{
+    margin-top:18px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--rose-gold);
+  }
+
+  /* ---------- scroll cue ---------- */
+  .scroll-cue{
+    position:absolute;
+    bottom:26px;
+    left:0; right:0;
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-size:10px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0.7;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); opacity:0.5; }
+    50%{ transform:translateY(6px); opacity:0.9; }
+  }
+  .chevron{
+    width:14px; height:14px;
+    border-right:1.5px solid var(--gold);
+    border-bottom:1.5px solid var(--gold);
+    transform:rotate(45deg);
+  }
+  #page5 .scroll-cue{ display:none; }
+
+  /* ---------- progress dots ---------- */
+  .progress{
+    position:fixed;
+    top:50%;
+    right:14px;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    z-index:10;
+  }
+  .p-dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:rgba(217,178,106,0.3);
+    transition:all .35s ease;
+  }
+  .p-dot.active{
+    height:20px;
+    border-radius:4px;
+    background:var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="frame" id="frame">
+
+    <div class="progress" id="progress">
+      <div class="p-dot active"></div>
+      <div class="p-dot"></div>
+      <div class="p-dot"></div>
+      <div class="p-dot"></div>
+      <div class="p-dot"></div>
+    </div>
+
+    <!-- PAGE 1 — COVER -->
+    <section id="page1" class="page">
+      <div class="floral tl">🌹</div>
+      <div class="floral tr">🌹</div>
+      <div class="glow"></div>
+      <div class="fx-layer" data-fx></div>
+      <div class="content">
+        <div class="sparkle-line reveal">✨ Happy Anniversary ✨</div>
+        <h1 class="title reveal">Celebrating the<br>Beautiful Journey of Love</h1>
+        <div class="divider reveal"></div>
+        <div class="names reveal">❤️ Zunair &amp; Zunaira ❤️</div>
+        <p class="quote reveal">"Every love story is beautiful,<br>but yours is our favorite."</p>
+      </div>
+      <div class="scroll-cue"><span>scroll</span><div class="chevron"></div></div>
+    </section>
+
+    <!-- PAGE 2 — INVITATION -->
+    <section id="page2" class="page">
+      <div class="floral tl">🌹</div>
+      <div class="floral br">🌹</div>
+      <div class="fx-layer" data-fx></div>
+      <div class="content">
+        <div class="sparkle-line reveal">The Invitation</div>
+        <h1 class="title reveal" style="font-size:clamp(22px,6vw,28px);">With Immense Joy<br>&amp; Gratitude</h1>
+        <div class="divider reveal"></div>
+        <p class="msg reveal"><strong>Zunair &amp; Zunaira</strong> warmly invite you and your family to celebrate another wonderful year filled with love, happiness, and countless cherished memories.</p>
+        <p class="msg reveal">Your presence will make our celebration even more special.</p>
+      </div>
+      <div class="scroll-cue"><span>scroll</span><div class="chevron"></div></div>
+    </section>
+
+    <!-- PAGE 3 — EVENT DETAILS -->
+    <section id="page3" class="page">
+      <div class="floral tr">🌹</div>
+      <div class="floral bl">🌹</div>
+      <div class="fx-layer" data-fx></div>
+      <div class="content">
+        <div class="sparkle-line reveal">Save The Date</div>
+        <h1 class="title reveal" style="font-size:clamp(22px,6vw,28px); margin-bottom:26px;">Event Details</h1>
+
+        <div class="detail-card reveal">
+          <div class="detail-icon">📅</div>
+          <div>
+            <div class="detail-label">Date</div>
+            <div class="detail-value">15 December</div>
+          </div>
+        </div>
+        <div class="detail-card reveal">
+          <div class="detail-icon">🍽</div>
+          <div>
+            <div class="detail-label">Occasion</div>
+            <div class="detail-value">Dinner Celebration</div>
+          </div>
+        </div>
+        <div class="detail-card reveal">
+          <div class="detail-icon">👨‍👩‍👧‍👦</div>
+          <div>
+            <div class="detail-label">Invited Guests</div>
+            <div class="detail-value">Family &amp; Friends</div>
+          </div>
+        </div>
+
+        <p class="quote reveal" style="margin-top:8px;">"An evening of love, laughter,<br>beautiful memories, and togetherness awaits you."</p>
+      </div>
+      <div class="scroll-cue"><span>scroll</span><div class="chevron"></div></div>
+    </section>
+
+    <!-- PAGE 4 — DUA -->
+    <section id="page4" class="page">
+      <div class="floral tl">🌹</div>
+      <div class="floral tr">🌹</div>
+      <div class="glow"></div>
+      <div class="fx-layer" data-fx></div>
+      <div class="content">
+        <div class="sparkle-line reveal">A Special Prayer</div>
+        <div class="dua-heart reveal">🤍</div>
+        <div class="dua-box reveal">
+          <p class="msg" style="margin:0;">May Allah (SWT) continue to bless this beautiful bond with endless love, mercy, happiness, good health, and countless joyful moments.</p>
+        </div>
+        <p class="names reveal" style="margin-top:22px; font-size:20px;">Ameen 🤍</p>
+      </div>
+      <div class="scroll-cue"><span>scroll</span><div class="chevron"></div></div>
+    </section>
+
+    <!-- PAGE 5 — THANK YOU -->
+    <section id="page5" class="page">
+      <div class="floral bl">🌹</div>
+      <div class="floral br">🌹</div>
+      <div class="glow"></div>
+      <div class="fx-layer" data-fx></div>
+      <div class="content">
+        <div class="sparkle-line reveal">With Gratitude</div>
+        <h1 class="title reveal">Thank You</h1>
+        <div class="divider reveal"></div>
+        <p class="msg reveal">Your love, prayers, and presence mean the world to us.</p>
+        <p class="msg reveal">We sincerely hope you will join us and make this occasion even more memorable. We look forward to celebrating with you.</p>
+        <div class="signoff reveal">With Love ❤️<br>Zunair &amp; Zunaira</div>
+        <p class="final-quote reveal">"See you on 15 December, In Sha Allah."</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section.page');
+  const pDots = document.querySelectorAll('.p-dot');
+
+  // reveal-on-scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        const idx = [...sections].indexOf(entry.target);
+        pDots.forEach((d,i)=> d.classList.toggle('active', i === idx));
+      } else {
+        entry.target.classList.remove('in-view');
+      }
+    });
+  }, { threshold: 0.5, root: document.getElementById('frame') });
+
+  sections.forEach(s=> observer.observe(s));
+
+  // ambient hearts + sparkles per section
+  const heartSVG = () => `
+    <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#c98b93" d="M16 29 C4 20 0 13 0 8 C0 3 4 0 8 0 C11 0 14 2 16 5 C18 2 21 0 24 0 C28 0 32 3 32 8 C32 13 28 20 16 29 Z"/>
+    </svg>`;
+
+  const heartLayouts = [
+    [{t:'10%',l:'12%',s:22,d:'0s',dur:'11s'},{t:'20%',l:'80%',s:16,d:'1.4s',dur:'13s'},{t:'70%',l:'10%',s:18,d:'2.6s',dur:'12s'},{t:'82%',l:'75%',s:14,d:'.8s',dur:'10s'}],
+    [{t:'14%',l:'75%',s:18,d:'.5s',dur:'12s'},{t:'55%',l:'8%',s:16,d:'2s',dur:'11s'},{t:'85%',l:'70%',s:20,d:'1.2s',dur:'13s'}],
+    [{t:'8%',l:'15%',s:16,d:'.3s',dur:'10s'},{t:'45%',l:'85%',s:14,d:'1.8s',dur:'12s'},{t:'90%',l:'20%',s:18,d:'1s',dur:'11s'}],
+    [{t:'12%',l:'80%',s:20,d:'.6s',dur:'12s'},{t:'60%',l:'10%',s:16,d:'2.2s',dur:'11s'}],
+    [{t:'10%',l:'12%',s:18,d:'.4s',dur:'11s'},{t:'30%',l:'82%',s:14,d:'1.6s',dur:'12s'},{t:'80%',l:'18%',s:20,d:'1s',dur:'13s'},{t:'88%',l:'75%',s:16,d:'2.4s',dur:'10s'}],
+  ];
+
+  document.querySelectorAll('[data-fx]').forEach((layer, idx)=>{
+    const layout = heartLayouts[idx] || heartLayouts[0];
+    layout.forEach(p=>{
+      const div = document.createElement('div');
+      div.className = 'heart';
+      div.style.top = p.t; div.style.left = p.l;
+      div.style.width = p.s + 'px'; div.style.height = (p.s*0.9) + 'px';
+      div.style.animationDelay = p.d; div.style.animationDuration = p.dur;
+      div.innerHTML = heartSVG();
+      layer.appendChild(div);
+    });
+
+    function spawnSparkle(){
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.top = (Math.random()*90+3) + '%';
+      s.style.left = (Math.random()*90+3) + '%';
+      s.style.animationDuration = (2 + Math.random()*1.6) + 's';
+      layer.appendChild(s);
+      setTimeout(()=> s.remove(), 4000);
+    }
+    setInterval(spawnSparkle, 700 + idx*80);
+  });
+</script>
+
+</body>
+</html>
